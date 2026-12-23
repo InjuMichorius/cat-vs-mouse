@@ -1,0 +1,236 @@
+export const colors = {
+  background: '#F4EFEA',
+  band: '#E9E3DC',
+  surface: '#FFF9F3',
+  surfaceAlt: '#F2EBE4',
+  border: '#D8D1C9',
+  borderStrong: '#BFB7AE',
+  text: '#6B645F',
+  textMuted: '#9E9791',
+  onAccent: '#6B645F',
+
+  butter: '#F6ECAA',
+  butterDark: '#D9CC74',
+  sky: '#AEDBF8',
+  skyDark: '#7FB6D9',
+  lavender: '#C7B3F2',
+  lavenderDark: '#A68FD6',
+  peach: '#F2DFC0',
+  peachDark: '#D8BE96',
+  mint: '#C1F0A4',
+  mintDark: '#92C870',
+  danger: '#E8A5A0',
+  dangerDark: '#C97F79',
+  red: '#E05A47',
+  redDark: '#A43728',
+  redLight: '#F1B3A8',
+  redLightDark: '#DF9B90',
+  onPrimary: '#FFFFFF',
+
+  placeholder: '#D0C9C2',
+  shadow: '#CFC7BE',
+  overlay: 'rgba(107, 100, 95, 0.18)',
+} as const;
+
+export const fontFamily = {
+  display: 'Fredoka_600SemiBold',
+  displayBold: 'Fredoka_700Bold',
+  body: 'Nunito_700Bold',
+} as const;
+
+export const spacing = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  xxl: 32,
+  xxxl: 48,
+} as const;
+
+export const radius = {
+  sm: 10,
+  md: 16,
+  lg: 24,
+  pill: 999,
+} as const;
+
+export const typography = {
+  hero: {
+    fontFamily: fontFamily.display,
+    fontSize: 42,
+    lineHeight: 48,
+    letterSpacing: 0.5,
+    textTransform: 'uppercase' as const,
+  },
+  title: {
+    fontFamily: fontFamily.display,
+    fontSize: 30,
+    lineHeight: 36,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase' as const,
+  },
+  heading: {
+    fontFamily: fontFamily.display,
+    fontSize: 20,
+    lineHeight: 26,
+    letterSpacing: 0.8,
+    textTransform: 'uppercase' as const,
+  },
+  body: {
+    fontFamily: fontFamily.body,
+    fontSize: 16,
+    lineHeight: 23,
+    letterSpacing: 0.2,
+  },
+  label: {
+    fontFamily: fontFamily.display,
+    fontSize: 14,
+    lineHeight: 20,
+    letterSpacing: 1,
+    textTransform: 'uppercase' as const,
+  },
+  caption: {
+    fontFamily: fontFamily.display,
+    fontSize: 12,
+    lineHeight: 17,
+    letterSpacing: 1.1,
+    textTransform: 'uppercase' as const,
+  },
+  timer: {
+    fontFamily: fontFamily.display,
+    fontSize: 76,
+    lineHeight: 88,
+    letterSpacing: -1,
+  },
+  score: {
+    fontFamily: fontFamily.display,
+    fontSize: 44,
+    lineHeight: 50,
+  },
+} as const;
+
+export const buttonStyles = {
+  outer: {
+    alignItems: 'stretch' as const,
+    justifyContent: 'center' as const,
+    borderRadius: radius.pill,
+    borderWidth: 2,
+  },
+  inner: {
+    width: '100%' as const,
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
+    gap: spacing.md,
+  },
+  sizes: {
+    sm: { minHeight: 44, paddingHorizontal: spacing.md },
+    md: { minHeight: 58, paddingHorizontal: spacing.xl },
+    lg: { minHeight: 66, paddingHorizontal: spacing.xl },
+    square: { width: 44, height: 44, minHeight: 44, paddingHorizontal: 0, borderRadius: radius.pill },
+  },
+  primary: {
+    backgroundColor: colors.red,
+    borderColor: colors.redDark,
+    lipColor: colors.redDark,
+    shadowColor: colors.redDark,
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    elevation: 0,
+  },
+  secondary: {
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
+    lipColor: colors.border,
+    shadowColor: colors.border,
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    elevation: 0,
+  },
+  icon: {
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
+    lipColor: colors.border,
+    shadowColor: colors.border,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    elevation: 0,
+  },
+  tile: {
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
+    lipColor: colors.border,
+    shadowColor: colors.border,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    elevation: 0,
+  },
+  danger: {
+    backgroundColor: '#F7E6E4',
+    borderColor: colors.dangerDark,
+    lipColor: colors.dangerDark,
+    shadowColor: colors.dangerDark,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    elevation: 0,
+  },
+  disabled: {
+    primary: {
+      backgroundColor: colors.redLight,
+      borderWidth: 2,
+      borderColor: colors.redLightDark,
+      lipColor: colors.redLightDark,
+      shadowColor: colors.redLightDark,
+      opacity: 0.7,
+    },
+    secondary: {
+      backgroundColor: '#F5F1EC',
+      borderWidth: 2,
+      borderColor: '#E3DDD6',
+      lipColor: '#E3DDD6',
+      shadowColor: '#E3DDD6',
+      opacity: 0.7,
+    },
+    icon: {
+      backgroundColor: '#F5F1EC',
+      borderWidth: 2,
+      borderColor: '#E3DDD6',
+      lipColor: '#E3DDD6',
+      shadowColor: '#E3DDD6',
+      opacity: 0.7,
+    },
+    tile: {
+      backgroundColor: '#F5F1EC',
+      borderWidth: 2,
+      borderColor: '#E3DDD6',
+      lipColor: '#E3DDD6',
+      shadowColor: '#E3DDD6',
+      opacity: 0.7,
+    },
+    danger: {
+      backgroundColor: '#FAEFEE',
+      borderWidth: 2,
+      borderColor: '#EAD1CE',
+      lipColor: '#EAD1CE',
+      shadowColor: '#EAD1CE',
+      opacity: 0.7,
+    },
+  },
+} as const;
+
+export const theme = {
+  colors,
+  fontFamily,
+  spacing,
+  radius,
+  typography,
+  buttonStyles,
+} as const;
+
+export default theme;
