@@ -125,10 +125,10 @@ export const buttonStyles = {
     gap: spacing.md,
   },
   sizes: {
-    sm: { minHeight: 44, paddingHorizontal: spacing.md },
-    md: { minHeight: 58, paddingHorizontal: spacing.xl },
-    lg: { minHeight: 66, paddingHorizontal: spacing.xl },
-    square: { width: 44, height: 44, minHeight: 44, paddingHorizontal: 0, borderRadius: radius.pill },
+    sm: { minHeight: 43, paddingHorizontal: spacing.md },
+    md: { minHeight: 57, paddingHorizontal: spacing.xl },
+    lg: { minHeight: 65, paddingHorizontal: spacing.xl },
+    square: { width: 43, height: 43, minHeight: 43, paddingHorizontal: 0, borderRadius: radius.pill },
   },
   primary: {
     backgroundColor: colors.red,

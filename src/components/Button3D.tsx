@@ -7,6 +7,8 @@ import { buttonStyles, colors, fontFamily, radius, spacing } from '../theme';
 type Variant = 'primary' | 'secondary' | 'icon' | 'tile' | 'danger';
 type Size = keyof typeof buttonStyles.sizes;
 
+const LIP = 4;
+
 type Props = Omit<PressableProps, 'style'> & {
   variant?: Variant;
   size?: Size;
@@ -65,7 +67,12 @@ export default function Button3D({
   const circleSize =
     size === 'square' ? buttonStyles.sizes.square.width : (override?.height ?? preset.minHeight);
   const width = override?.width ?? (circle ? circleSize : undefined);
-  const height = override?.height ?? (circle ? override?.width ?? circleSize : undefined);
+  const circleWidth = typeof width === 'number'
+    ? width
+    : typeof circleSize === 'number'
+      ? circleSize
+      : preset.minHeight;
+  const height = circle ? circleWidth + LIP : override?.height;
   const minHeight = override?.minHeight ?? preset.minHeight;
   const paddingHorizontal = circle ? 0 : (override?.paddingHorizontal ?? preset.paddingHorizontal);
 
@@ -131,7 +138,7 @@ const styles = StyleSheet.create({
   },
   base: {
     position: 'absolute',
-    top: 4,
+    top: LIP,
     left: 0,
     right: 0,
     bottom: 0,
@@ -142,7 +149,7 @@ const styles = StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    bottom: 4,
+    bottom: LIP,
     borderRadius: radius.pill,
     borderWidth: 2,
     overflow: 'hidden',

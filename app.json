@@ -1,13 +1,20 @@
 {
   "expo": {
-    "name": "where-that-whistle",
-    "slug": "where-that-whistle",
+    "name": "cat-vs-mouse",
+    "slug": "cat-vs-mouse",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.inju.catvsmouse",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -16,7 +23,14 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.inju.catvsmouse",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -31,6 +45,15 @@
       ],
       "expo-asset",
       "expo-font"
-    ]
+    ],
+    "owner": "inju",
+    "extra": {
+      "eas": {
+        "projectId": "ec73675b-db43-4146-939a-7d892c64a450"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/ec73675b-db43-4146-939a-7d892c64a450"
+    }
   }
 }

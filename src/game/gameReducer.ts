@@ -222,7 +222,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         return state;
       }
       const hider = state.players[state.currentHiderIndex];
-      const seeker = state.players[state.currentSeekerIndex];
+      const seeker = action.finderId
+        ? state.players.find((player) => player.id === action.finderId)
+        : state.players[state.currentSeekerIndex];
       if (!hider || !seeker) {
         return state;
       }

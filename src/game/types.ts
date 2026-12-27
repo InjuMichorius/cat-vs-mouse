@@ -11,7 +11,7 @@ export type SoundType = 'beep' | 'chirp' | 'alarm' | 'random';
 
 export type RoundOutcome = 'found' | 'timeUp';
 
-export type ScheduleMode = 'manual' | 15 | 30 | 45;
+export type ScheduleMode = 'manual' | 15 | 30 | 45 | 60;
 
 export interface Player {
   id: string;
@@ -66,7 +66,7 @@ export type GameAction =
   | { type: 'REMOVE_SCHEDULED_MOMENT'; momentSec: number }
   | { type: 'LOCK_SCHEDULED_MOMENTS' }
   | { type: 'RECORD_SOUND' }
-  | { type: 'FINISH_ROUND'; outcome: RoundOutcome; durationSec?: number }
+  | { type: 'FINISH_ROUND'; outcome: RoundOutcome; durationSec?: number; finderId?: string }
   | { type: 'NEXT_TURN' }
   | { type: 'FINISH_GAME' }
   | { type: 'REPLAY' }

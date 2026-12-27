@@ -1,4 +1,4 @@
-# WhereThatWhistle — Project Rules
+# Cat vs Mouse — Project Rules
 - Stack: Expo (React Native, TypeScript), StyleSheet, `lucide-react-native`, `expo-haptics`, `expo-audio`.
 - No backend, no external state libraries (use React `useReducer`).
 - Keep changes minimal and only edit the files explicitly requested.

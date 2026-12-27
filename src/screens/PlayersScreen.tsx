@@ -5,6 +5,7 @@ import { Animated, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView,
 import type { ScrollViewInstance, TextInputInstance } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import Button3D from '../components/Button3D';
+import { AVATAR_COLORS, CatAvatar, NAME_PILL_COLORS, avatarSmudgeXml } from '../components/CatAvatar';
 import { MIN_PLAYERS } from '../game/gameReducer';
 import type { GameAction, GameState, Player } from '../game/types';
 import { colors, radius, spacing, typography } from '../theme';
@@ -13,29 +14,6 @@ type Props = {
   state: GameState;
   dispatch: Dispatch<GameAction>;
 };
-
-const AVATAR_COLORS = ['#F7F0B9', '#B9D8F7', '#C9B9F7', '#F6E3B9', '#D4F6B9'];
-const NAME_PILL_COLORS = ['#E0CC37', '#5199E1', '#8562DE', '#AB8C4B', '#92E056'];
-
-function avatarSmudgeXml(fill: string) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
-  <g fill="${fill}">
-    <path d="M122,22 C146,20 165,30 183,42 C201,55 215,74 218,98 C221,122 216,148 202,169 C188,190 168,207 143,214 C118,221 89,218 67,204 C45,190 29,167 24,141 C19,115 24,86 39,65 C54,44 74,30 98,25 C106,23 114,22 122,22 Z"/>
-    <circle cx="34" cy="52" r="5"/>
-    <circle cx="26" cy="64" r="3"/>
-    <circle cx="204" cy="48" r="4.5"/>
-    <circle cx="216" cy="60" r="2.5"/>
-    <circle cx="212" cy="176" r="5"/>
-    <circle cx="222" cy="162" r="3"/>
-    <circle cx="46" cy="198" r="4"/>
-    <circle cx="36" cy="186" r="2.5"/>
-    <circle cx="132" cy="14" r="3.5"/>
-    <circle cx="110" cy="226" r="3.5"/>
-    <circle cx="15" cy="122" r="3"/>
-    <circle cx="227" cy="116" r="3"/>
-  </g>
-</svg>`;
-}
 
 const PEN_TO_SQUARE_PATH =
   'M471.6 21.7c-21.9-21.9-57.3-21.9-79.2 0L362.3 51.7l97.9 97.9 30.1-30.1c21.9-21.9 21.9-57.3 0-79.2L471.6 21.7zm-299.2 220c-6.1 6.1-10.8 13.6-12.9 21.9l-29.6 88.8c-2.9 8.6-.6 18.1 5.8 24.5s15.9 8.7 24.5 5.8l88.8-29.6c8.2-2.1 15.7-6.7 21.9-12.9L437.7 137.5 339.8 39.6 172.4 241.7zM96 64C43 64 0 107 0 160V416c0 53 43 96 96 96H352c53 0 96-43 96-96V336c0-17.7-14.3-32-32-32s-32 14.3-32 32v80c0 8.8-7.2 16-16 16H96c-8.8 0-16-7.2-16-16V160c0-8.8 7.2-16 16-16h80c17.7 0 32-14.3 32-32s-14.3-32-32-32H96z';
@@ -48,34 +26,6 @@ function PenToSquareIcon() {
       height={13}
     />
   );
-}
-
-function avatarUri(name: string) {
-  return `https://api.dicebear.com/11.x/cats/svg?tags=mood:positive&mouthVariant=smile,grin,open,cat&furColor=f2b36b,f7dcb0&backgroundColor=00000000&seed=${encodeURIComponent(name || 'hunter')}`;
-}
-
-function stripDicebearBackground(svg: string) {
-  return svg
-    .replace(/<use[^>]*data-dicebear-component="scene"[^>]*\/?>/gi, '')
-    .replace(/<g[^>]*id="scene-[^"]*"[^>]*>[\s\S]*?<\/g>/gi, '');
-}
-
-function CatAvatar({ name, size }: { name: string; size: string }) {
-  const [xml, setXml] = useState<string | null>(null);
-  useEffect(() => {
-    let cancelled = false;
-    fetch(avatarUri(name))
-      .then((r) => r.text())
-      .then((svg) => {
-        if (!cancelled) setXml(stripDicebearBackground(svg));
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [name]);
-  if (!xml) return <View style={{ width: '100%', height: '100%' }} />;
-  return <SvgXml xml={xml} width={size} height={size} />;
 }
 
 export default function PlayersScreen({ state, dispatch }: Props) {
@@ -310,7 +260,7 @@ export default function PlayersScreen({ state, dispatch }: Props) {
               onSubmitEditing={handleSubmit}
               onFocus={() => scrollRef.current?.scrollToEnd({ animated: true })}
               returnKeyType="done"
-              placeholder="HUNTER NAME"
+              placeholder="Hunter name"
               placeholderTextColor={colors.textMuted}
               maxLength={10}
               style={styles.input}
@@ -339,11 +289,16 @@ export default function PlayersScreen({ state, dispatch }: Props) {
                         }
                         setColorOpen(false);
                       }}
-                      style={[
-                        styles.colorSwatch,
-                        { backgroundColor: color, borderColor: index === activeColorIndex ? colors.text : colors.borderStrong },
-                      ]}
-                    />
+                      style={styles.swatchWrap}
+                    >
+                      {index === activeColorIndex ? (
+                        <View style={styles.swatchRing}>
+                          <View style={[styles.colorSwatch, { backgroundColor: color }]} />
+                        </View>
+                      ) : (
+                        <View style={[styles.colorSwatch, { backgroundColor: color }]} />
+                      )}
+                    </Pressable>
                   ))}
                   <View style={styles.bubbleTail} pointerEvents="none" />
                 </View>
@@ -434,9 +389,11 @@ const styles = StyleSheet.create({
   inputWrap: { flex: 1, position: 'relative' },
   colorAnchor: { position: 'absolute', right: 10, top: 0, bottom: 0, width: 32, alignItems: 'center', justifyContent: 'center' },
   colorDot: { width: 32, height: 32, borderRadius: 16, borderWidth: 3, borderColor: colors.text },
-  colorBubble: { position: 'absolute', bottom: 44, right: -8, flexDirection: 'row', gap: 10, padding: 12, paddingBottom: 16, backgroundColor: colors.surface, borderWidth: 3, borderColor: colors.text, borderRadius: radius.lg, zIndex: 10 },
-  colorSwatch: { width: 32, height: 32, borderRadius: 16, borderWidth: 3 },
-  bubbleTail: { position: 'absolute', bottom: -10, right: 14, width: 16, height: 16, backgroundColor: colors.surface, borderRightWidth: 3, borderBottomWidth: 3, borderColor: colors.text, transform: [{ rotate: '45deg' }] },
+  colorBubble: { position: 'absolute', bottom: 46, right: -8, flexDirection: 'row', gap: 10, padding: 14, paddingBottom: 18, backgroundColor: colors.surface, borderRadius: radius.lg, zIndex: 10 },
+  swatchWrap: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center' },
+  swatchRing: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderStyle: 'dashed', borderColor: colors.text },
+  colorSwatch: { width: 32, height: 32, borderRadius: 16 },
+  bubbleTail: { position: 'absolute', bottom: -8, right: 16, width: 16, height: 16, backgroundColor: colors.surface, transform: [{ rotate: '45deg' }] },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   input: { width: '100%', height: 56, minHeight: 56, borderRadius: radius.pill, borderWidth: 2, borderColor: colors.text, backgroundColor: colors.surface, color: colors.text, paddingLeft: spacing.lg, paddingRight: 50, ...typography.body },
   addIconButton: { width: 56, height: 56, minHeight: 56, borderRadius: radius.pill },
