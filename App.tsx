@@ -9,6 +9,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { gameReducer, initialState } from './src/game/gameReducer';
 import type { GameAction, GameState } from './src/game/types';
 import HideSetupScreen from './src/screens/HideSetupScreen';
+import HowToPlayScreen from './src/screens/HowToPlayScreen';
 import MenuScreen from './src/screens/MenuScreen';
 import PlayersScreen from './src/screens/PlayersScreen';
 import RulesScreen from './src/screens/RulesScreen';
@@ -21,6 +22,8 @@ function renderScreen(state: GameState, dispatch: Dispatch<GameAction>) {
   switch (state.phase) {
     case 'MENU':
       return <MenuScreen dispatch={dispatch} />;
+    case 'HOW_TO_PLAY':
+      return <HowToPlayScreen dispatch={dispatch} />;
     case 'SETUP_PLAYERS':
       return <PlayersScreen state={state} dispatch={dispatch} />;
     case 'SETUP_RULES':

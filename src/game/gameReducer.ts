@@ -111,8 +111,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       }
       return state;
 
+    case 'SHOW_HOW_TO_PLAY':
+      if (state.phase === 'MENU') {
+        return { ...state, phase: 'HOW_TO_PLAY' };
+      }
+      return state;
+
     case 'BACK':
-      if (state.phase === 'SETUP_PLAYERS') {
+      if (state.phase === 'SETUP_PLAYERS' || state.phase === 'HOW_TO_PLAY') {
         return createInitialState();
       }
       if (state.phase === 'SETUP_RULES') {

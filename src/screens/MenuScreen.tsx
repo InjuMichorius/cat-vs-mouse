@@ -40,7 +40,11 @@ export default function MenuScreen({ dispatch }: Props) {
           <Text style={styles.primaryButtonText}>START GAME</Text>
         </Button3D>
 
-        <Button3D accessibilityRole="button" accessibilityLabel="How to play">
+        <Button3D
+          accessibilityRole="button"
+          accessibilityLabel="How to play"
+          onPress={() => dispatch({ type: 'SHOW_HOW_TO_PLAY' })}
+        >
           <HelpCircle size={20} color={colors.text} strokeWidth={2.4} />
           <Text style={styles.secondaryButtonText}>HOW TO PLAY</Text>
         </Button3D>

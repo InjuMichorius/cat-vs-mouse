@@ -1,5 +1,6 @@
 export type Phase =
   | 'MENU'
+  | 'HOW_TO_PLAY'
   | 'SETUP_PLAYERS'
   | 'SETUP_RULES'
   | 'PLAYER_HIDE_SETUP'
@@ -55,6 +56,7 @@ export interface GameState {
 
 export type GameAction =
   | { type: 'START_GAME' }
+  | { type: 'SHOW_HOW_TO_PLAY' }
   | { type: 'BACK' }
   | { type: 'PROCEED_TO_RULES' }
   | { type: 'PROCEED_TO_HIDE_SETUP' }
