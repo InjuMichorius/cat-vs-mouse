@@ -11,7 +11,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "6852895652",
+      "bundleIdentifier": "com.inju.catvsmouse",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
