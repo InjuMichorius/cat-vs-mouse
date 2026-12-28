@@ -5,6 +5,7 @@ import type {
   RoundPoints,
   RoundResult,
   Rules,
+  Settings,
 } from './types';
 
 export const MIN_PLAYERS = 2;
@@ -17,6 +18,12 @@ export const DEFAULT_RULES: Rules = {
   searchTimeSec: 60,
   soundType: 'beep',
   scheduleMode: 'manual',
+};
+
+export const DEFAULT_SETTINGS: Settings = {
+  soundEnabled: true,
+  hapticsEnabled: true,
+  language: 'en',
 };
 
 export function calculateRoundPoints(
@@ -53,10 +60,18 @@ export const initialState: GameState = {
   soundsPlayedThisRound: 0,
   roundResults: [],
   rules: DEFAULT_RULES,
+  settings: DEFAULT_SETTINGS,
 };
 
-export function createInitialState(): GameState {
-  return { ...initialState, players: [], scheduledMomentsSec: [], roundResults: [], rules: { ...DEFAULT_RULES } };
+export function createInitialState(settings: Settings = DEFAULT_SETTINGS): GameState {
+  return {
+    ...initialState,
+    players: [],
+    scheduledMomentsSec: [],
+    roundResults: [],
+    rules: { ...DEFAULT_RULES },
+    settings: { ...settings },
+  };
 }
 
 function createPlayerId(players: Player[]): string {
@@ -99,7 +114,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case 'START_GAME':
       if (state.phase === 'MENU') {
-        return { ...createInitialState(), phase: 'SETUP_PLAYERS' };
+        return { ...createInitialState(state.settings), phase: 'SETUP_PLAYERS' };
       }
       if (state.phase === 'SETUP_PLAYERS') {
         return state.players.length >= MIN_PLAYERS
@@ -117,14 +132,29 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       }
       return state;
 
+    case 'SHOW_SETTINGS':
+      if (state.phase === 'MENU') {
+        return { ...state, phase: 'SETTINGS' };
+      }
+      return state;
+
+    case 'SHOW_LANGUAGE':
+      if (state.phase === 'MENU') {
+        return { ...state, phase: 'LANGUAGE' };
+      }
+      return state;
+
     case 'BACK':
-      if (state.phase === 'SETUP_PLAYERS' || state.phase === 'HOW_TO_PLAY') {
-        return createInitialState();
+      if (state.phase === 'SETUP_PLAYERS' || state.phase === 'HOW_TO_PLAY' || state.phase === 'SETTINGS' || state.phase === 'LANGUAGE') {
+        return createInitialState(state.settings);
       }
       if (state.phase === 'SETUP_RULES') {
         return { ...state, phase: 'SETUP_PLAYERS' };
       }
       return state;
+
+    case 'UPDATE_SETTINGS':
+      return { ...state, settings: { ...state.settings, ...action.settings } };
 
     case 'PROCEED_TO_RULES':
       if (state.phase !== 'SETUP_PLAYERS' || state.players.length < MIN_PLAYERS) {
@@ -282,7 +312,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return startFreshRound(state);
 
     case 'RESET_TO_MENU':
-      return createInitialState();
+      return createInitialState(state.settings);
 
     default:
       return state;

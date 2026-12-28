@@ -49,12 +49,20 @@ export default function MenuScreen({ dispatch }: Props) {
           <Text style={styles.secondaryButtonText}>HOW TO PLAY</Text>
         </Button3D>
 
-        <Button3D accessibilityRole="button" accessibilityLabel="Settings">
+        <Button3D
+          accessibilityRole="button"
+          accessibilityLabel="Settings"
+          onPress={() => dispatch({ type: 'SHOW_SETTINGS' })}
+        >
           <Settings size={20} color={colors.text} strokeWidth={2.4} />
           <Text style={styles.secondaryButtonText}>SETTINGS</Text>
         </Button3D>
 
-        <Button3D accessibilityRole="button" accessibilityLabel="Languages">
+        <Button3D
+          accessibilityRole="button"
+          accessibilityLabel="Languages"
+          onPress={() => dispatch({ type: 'SHOW_LANGUAGE' })}
+        >
           <Globe size={20} color={colors.text} strokeWidth={2.4} />
           <Text style={styles.secondaryButtonText}>LANGUAGES</Text>
         </Button3D>

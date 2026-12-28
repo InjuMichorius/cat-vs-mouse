@@ -16,6 +16,7 @@ import {
 import type { ImageSourcePropType } from 'react-native';
 import Button3D from '../components/Button3D';
 import type { GameAction } from '../game/types';
+import { getHapticsEnabled } from '../services/soundEngine';
 import { colors, radius, spacing, typography } from '../theme';
 
 type PlaceholderImage = { label: string; color: string; icon: string };
@@ -107,6 +108,7 @@ export default function HowToPlayScreen({ dispatch }: Props) {
   };
 
   const haptic = (style: Haptics.ImpactFeedbackStyle = Haptics.ImpactFeedbackStyle.Light) => {
+    if (!getHapticsEnabled()) return;
     void Haptics.impactAsync(style).catch(() => undefined);
   };
 

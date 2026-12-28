@@ -17,6 +17,25 @@ let unlockAttempted = false;
 let sessionPlayer: AudioPlayer | null = null;
 let sessionSubscription: { remove: () => void } | null = null;
 
+let soundEnabled = true;
+let hapticsEnabled = true;
+
+export function setSoundEnabled(enabled: boolean): void {
+  soundEnabled = enabled;
+}
+
+export function setHapticsEnabled(enabled: boolean): void {
+  hapticsEnabled = enabled;
+}
+
+export function getSoundEnabled(): boolean {
+  return soundEnabled;
+}
+
+export function getHapticsEnabled(): boolean {
+  return hapticsEnabled;
+}
+
 export async function unlockAudio(): Promise<void> {
   if (unlockAttempted) {
     return;
@@ -105,6 +124,9 @@ export function stopSearchLockScreen(): void {
 }
 
 export async function playSound(type: SoundType): Promise<void> {
+  if (!soundEnabled) {
+    return;
+  }
   const name = resolveSound(type);
   const player = getPlayer(name);
   if (!player) {
